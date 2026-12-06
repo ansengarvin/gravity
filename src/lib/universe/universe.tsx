@@ -673,7 +673,7 @@ export class Universe {
   }
 
   public getActiveBodies(target: number): Array<LeaderboardBody> {
-    const massRankings = new Array<LeaderboardBody>(this.numActive);
+    const massRankings = Array.from<LeaderboardBody>({ length: this.numActive });
     let j = 0;
     for (let i = 0; i < this.settings.numBodies; i++) {
       // Skip inactive bodies
@@ -732,7 +732,7 @@ export class Universe {
     /**
      * Returns the array of stars.
      */
-    return [...this.stars.slice(0, this.numStars)];
+    return Array.from(this.stars.subarray(0, this.numStars));
   }
 
   public getStarsData(): Array<vec4> {
