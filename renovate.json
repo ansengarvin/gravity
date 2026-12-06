@@ -14,23 +14,6 @@
     { "matchManagers": ["github-actions"], "groupName": "github actions" },
     { "matchPackageNames": ["vite", "@vitejs/**"], "groupName": "vite" },
     { "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"], "groupName": "react" },
-    {
-      "matchPackageNames": [
-        "typescript",
-        "eslint",
-        "@eslint/**",
-        "eslint-plugin-*",
-        "typescript-eslint",
-        "@typescript-eslint/**"
-      ],
-      "groupName": "typescript and eslint"
-    },
-    {
-      "description": "TypeScript majors get their own PR, so one typescript-eslint doesn't support yet stays open as a reminder without holding up the eslint majors. Must stay after the group above to override it.",
-      "matchPackageNames": ["typescript"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "typescript major"
-    },
     { "matchManagers": ["renovate-config"], "matchDepNames": ["npm"], "enabled": false }
   ]
 }
