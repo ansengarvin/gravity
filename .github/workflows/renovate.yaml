@@ -4,15 +4,26 @@ on:
   schedule:
     - cron: "0 20 * * 5" # Fridays at noon PST
   workflow_dispatch:
+  # Renovate merges its own PRs, but only while it runs, so run again once ci finishes on a PR it may merge
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [renovate/npm-non-major, renovate/npm-*-vulnerability]
 
 concurrency:
-  group: renovate
+  # A run after a failed ci, or for a fork, does nothing. It gets its own group rather than replacing one that's waiting.
+  group: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.head_repository.full_name != github.repository) && github.run_id || 'renovate' }}
 
 permissions: {}
 
 jobs:
   renovate:
     name: renovate
+    # A fork's PR can use the same branch names, so only this repo's own branches count
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       # The agar-helper app's token, not GITHUB_TOKEN: PRs opened with GITHUB_TOKEN don't trigger ci or playwright

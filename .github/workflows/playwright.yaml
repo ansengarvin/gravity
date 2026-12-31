@@ -1,8 +1,9 @@
 name: playwright
 
-# Not on PRs: smoke tests gate deploys, and can be run by hand on any branch from the Actions tab
+# On no PRs but Renovate's grouped npm one and npm security fixes: smoke tests gate deploys, and can be run by hand on any
+# branch from the Actions tab
 on:
-  # deploy.yaml calls this before every deploy and holds the deploy until it passes
+  # deploy.yaml calls this before every deploy and holds the deploy until it passes. ci.yaml calls it on the Renovate PRs above.
   workflow_call:
   workflow_dispatch:
 
