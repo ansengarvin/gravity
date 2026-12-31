@@ -1,19 +1,40 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
-    ":disableVulnerabilityAlerts",
-    ":disableDependencyDashboard"
-  ],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":disableDependencyDashboard"],
   "gitAuthor": "agar-helper[bot] <359351858+agar-helper[bot]@users.noreply.github.com>",
   "prHourlyLimit": 0,
+  "minimumReleaseAge": "7 days",
+  "statusCheckWhen": { "minimumReleaseAge": "never" },
   "constraints": { "npm": "^11" },
-  "lockFileMaintenance": { "enabled": true, "schedule": ["at any time"] },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["* * 1-8 * *"] },
   "packageRules": [
-    { "matchManagers": ["github-actions"], "groupName": "github actions" },
+    {
+      "description": "Monthly: Renovate runs on Fridays, often hours late, so days 1-8 always include a run",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "schedule": ["* * 1-8 * *"]
+    },
     { "matchPackageNames": ["vite", "@vitejs/**"], "groupName": "vite" },
     { "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"], "groupName": "react" },
+    {
+      "description": "One weekly PR for minor and patch updates, merged by Renovate once ci passes. The groups above then only apply to majors. Security fixes get their own PRs but are merged the same way. ci.yaml and renovate.yaml match on both branch names.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major npm packages",
+      "groupSlug": "npm-non-major",
+      "automerge": true,
+      "platformAutomerge": false,
+      "automergeStrategy": "squash"
+    },
+    {
+      "description": "Below 1.0 a minor version can be a breaking change, so it's treated like a major",
+      "matchManagers": ["npm"],
+      "matchCurrentVersion": "/^[~^]?0\\./",
+      "matchUpdateTypes": ["minor"],
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false
+    },
     { "matchManagers": ["renovate-config"], "matchDepNames": ["npm"], "enabled": false }
   ]
 }

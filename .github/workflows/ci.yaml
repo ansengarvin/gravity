@@ -14,6 +14,15 @@ concurrency:
 permissions: {}
 
 jobs:
+  # Only on Renovate's grouped npm PR and its npm security fixes, which merge with nobody looking at them
+  playwright:
+    if: >-
+      github.head_ref == 'renovate/npm-non-major' ||
+      (startsWith(github.head_ref, 'renovate/npm-') && endsWith(github.head_ref, '-vulnerability'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/playwright.yaml
+
   check:
     name: lint and build
     runs-on: ubuntu-latest
